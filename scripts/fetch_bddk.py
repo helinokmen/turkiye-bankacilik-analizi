@@ -39,5 +39,9 @@ for tablo_no, tablo_adi in TABLOLAR.items():
             table_no = tablo_no, grup_kod = grup_kod
         )
 
+        hatalar = df.attrs.get( "fetch_info", {} ).get( "errors", [] )
+        if hatalar:
+            print( f"UYARI: {len( hatalar )} ay inmedi: {hatalar}" )
+
         df.to_csv( dosya, index = False )
         print( f"Kaydedildi: {dosya} ( {len( df )} satır )" )
