@@ -29,10 +29,6 @@ for tablo_no, tablo_adi in TABLOLAR.items():
     for grup_kod, grup_adi in GRUPLAR.items():
         dosya = os.path.join( KLASOR, f"{tablo_adi}_{grup_adi}.csv" )
 
-        if os.path.exists( dosya ):
-            print( f"Zaten var, atlandı: {dosya}" )
-            continue
-
         df = pybrsa.fetch_bddk(
             start_year = BASLANGIC_YIL, start_month = 1,
             end_year = bitis_yil, end_month = bitis_ay,
