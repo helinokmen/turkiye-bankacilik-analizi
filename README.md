@@ -47,6 +47,36 @@ Veri dosyaları repoda yok. Script'ler veriyi indirip `data/` klasörüne yazıy
 2. Veri PostgreSQL'de bir star schema'ya yükleniyor: tarih, banka grubu, kalem ve para birimi boyutları, ortada bir değerler tablosu.
 3. Analizler SQL ile yapılıyor. Büyüme için LAG, eğilimler için hareketli ortalama, sıralamalar için window function'lar.
 4. Sonraki aşamada bir Power BI panosu ve makro senaryolara göre basit bir takipteki kredi stres testi eklenecek.
+## Veritabanı şeması
+
+```mermaid
+erDiagram
+    tarih ||--o{ kredi : ""
+    banka_grubu ||--o{ kredi : ""
+    kalem ||--o{ kredi : ""
+    para_birimi ||--o{ kredi : ""
+    vade ||--o{ kredi : ""
+    tarih ||--o{ rasyo : ""
+    banka_grubu ||--o{ rasyo : ""
+    kalem ||--o{ rasyo : ""
+
+    kredi {
+        date tarih
+        int grup_kod
+        int kalem_id
+        text pb_kod
+        text vade_kod
+        numeric deger
+    }
+    rasyo {
+        date tarih
+        int grup_kod
+        int kalem_id
+        numeric deger
+    }
+```
+
+`kredi` tutarları (milyon TL), `rasyo` BDDK'nın hazır oranlarını tutuyor. Diğer tablolar boyut tabloları.
 
 ## Klasör yapısı
 
@@ -57,11 +87,11 @@ sql/       şema ve analiz sorguları
 ```
 
 ## Durum
-
 - [x] Repo ve proje yapısı
-- [ ] BDDK veri çekme
-- [ ] EVDS veri çekme
-- [ ] PostgreSQL şeması ve yükleme
+- [x] BDDK veri çekme
+- [x] EVDS veri çekme
+- [x] PostgreSQL şeması
+- [ ] Veriyi PostgreSQL'e yükleme
 - [ ] SQL analizleri
 - [ ] Power BI panosu
 
